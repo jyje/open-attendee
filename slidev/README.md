@@ -4,12 +4,12 @@
 
 ## 실행
 
-Node.js 22 이상, npm 10 이상이 필요합니다.
+Node.js 26(`.nvmrc` 참고)과 pnpm 12가 필요합니다. Node 26에는 corepack이 없으니 `npm install --global pnpm@12.23.0`으로 설치합니다.
 
 ```sh
-npm install        # 최초 1회
-npm run dev        # 개발 서버 (기본 http://localhost:3030)
-npm run build      # 정적 빌드 -> dist/
+pnpm install --frozen-lockfile   # 최초 1회
+pnpm run dev        # 개발 서버 (기본 http://localhost:3030)
+pnpm run build      # 정적 빌드 -> dist/
 ```
 
 ## 파일

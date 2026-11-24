@@ -55,13 +55,16 @@ jobs:
         working-directory: webapp/frontend
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          package_json_file: webapp/frontend/package.json
       - uses: actions/setup-node@v7.1.0
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: webapp/frontend/package-lock.json
-      - run: npm ci
-      - run: npm run build
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: webapp/frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
   helm:
     name: helm lint
     runs-on: ubuntu-24.04
@@ -100,11 +103,14 @@ jobs:
         working-directory: webapp/frontend
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          package_json_file: webapp/frontend/package.json
       - uses: actions/setup-node@v7.1.0
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: webapp/frontend/package-lock.json
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: webapp/frontend/pnpm-lock.yaml
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           python-version: "3.13"
@@ -114,9 +120,9 @@ jobs:
             provider-manager/src/uv.lock
       - run: uv sync --frozen
         working-directory: webapp/src
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:e2e
       - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
